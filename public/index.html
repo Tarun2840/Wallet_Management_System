@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💳 Wallet Management System</h1>
+            <p>Simple wallet management with transaction tracking</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Users Section -->
+            <section class="card">
+                <h2>👥 Users</h2>
+                <button id="refreshUsers" class="btn btn-primary">Refresh Users</button>
+                <div id="usersList" class="users-grid"></div>
+            </section>
+
+            <!-- Wallet Update Section -->
+            <section class="card">
+                <h2>💰 Update Wallet</h2>
+                <form id="walletForm">
+                    <div class="form-group">
+                        <label for="userId">Select User:</label>
+                        <select id="userId" required>
+                            <option value="">Choose a user...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount:</label>
+                        <input type="number" id="amount" step="0.01" placeholder="Enter amount (+ for credit, - for debit)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <input type="text" id="description" placeholder="Transaction description">
+                    </div>
+                    <button type="submit" class="btn btn-success">Update Wallet</button>
+                </form>
+                <div id="walletResult" class="result"></div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section class="card">
+                <h2>📊 Transactions</h2>
+                <div class="form-group">
+                    <label for="transactionUserId">Select User:</label>
+                    <select id="transactionUserId">
+                        <option value="">Choose a user...</option>
+                    </select>
+                    <button id="fetchTransactions" class="btn btn-info">Fetch Transactions</button>
+                </div>
+                <div id="transactionsList" class="transactions-list"></div>
+            </section>
+        </div>
+
+        <!-- API Documentation -->
+        <section class="card api-docs">
+            <h2>🔗 API Endpoints</h2>
+            <div class="api-grid">
+                <div class="api-item">
+                    <span class="method get">GET</span>
+                    <code>/api/users</code>
+                    <span>List all users</span>
+                </div>
+                <div class="api-item">
+                    <span class="method put">PUT</span>
+                    <code>/api/users/:id/wallet</code>
+                    <span>Update wallet balance</span>
+                </div>
+                <div class="api-item">
+                    <span class="method get">GET</span>
+                    <code>/api/users/:id/transactions</code>
+                    <span>Get user transactions</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
